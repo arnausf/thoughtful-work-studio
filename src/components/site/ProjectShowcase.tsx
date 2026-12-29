@@ -19,13 +19,13 @@ export function ProjectShowcase() {
         <div
           aria-hidden
           className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-          style={{ background: project.preview }}
+          style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)), ${project.preview}` }}
         />
         <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-          <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-foreground/[0.08]">
+          <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-white/[0.12]">
             {project.clientMark}
           </span>
-          <span className="absolute bottom-8 right-8 text-xs uppercase tracking-[0.16em] text-foreground/50">
+          <span className="absolute bottom-8 right-8 text-xs uppercase tracking-[0.16em] text-white/60">
             Visuals coming soon
           </span>
         </div>
