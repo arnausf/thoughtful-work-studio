@@ -11,26 +11,16 @@ export function ProjectRow({ project }: { project: Project }) {
       <div
         aria-hidden
         className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-        style={
-          project.image
-            ? {
-                backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.02) 20%, rgba(0,0,0,0.72) 100%), url(${project.image})`,
-                backgroundPosition: "center",
-                backgroundSize: "cover",
-              }
-            : { background: project.preview }
-        }
+        style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)), ${project.preview}` }}
       />
-      {!project.image ? (
-        <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-          <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-foreground/[0.08]">
-            {project.clientMark}
-          </span>
-          <span className="absolute bottom-8 right-8 text-xs uppercase tracking-[0.16em] text-foreground/50">
-            Visuals coming soon
-          </span>
-        </div>
-      ) : null}
+      <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
+        <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-white/[0.12]">
+          {project.clientMark}
+        </span>
+        <span className="absolute bottom-8 right-8 text-xs uppercase tracking-[0.16em] text-white/60">
+          Visuals coming soon
+        </span>
+      </div>
       <div className="relative z-10 max-w-4xl p-7 sm:p-10 md:p-14">
         <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-white/75">
           <span>{project.client}</span>
