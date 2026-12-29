@@ -72,6 +72,8 @@ export const projects: Project[] = [
     team: "Content in progress",
     tools: "Figma",
     preview: "linear-gradient(135deg, oklch(0.9 0.008 260), oklch(0.75 0.02 260))",
+    image: "/images/metahype-mobile.jpg",
+    imageAlt: "Metahype Mobile experience on a smartphone",
   },
   {
     slug: "cuidals",
