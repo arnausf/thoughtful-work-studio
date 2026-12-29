@@ -32,21 +32,9 @@ export function SiteFooter() {
         <div>
           <div className="eyebrow mb-3">Site</div>
           <ul className="space-y-2 text-sm">
-            <li>
-              <Link to="/" className="link-underline">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/projects" className="link-underline">
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/manifesto" className="link-underline">
-                Manifesto
-              </Link>
-            </li>
+            <li><Link to="/" className="link-underline">Home</Link></li>
+            <li><Link to="/projects" className="link-underline">Projects</Link></li>
+            <li><Link to="/manifesto" className="link-underline">Thinking</Link></li>
           </ul>
         </div>
       </div>
