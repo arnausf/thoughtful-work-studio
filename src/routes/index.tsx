@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section, Container } from "@/components/site/Container";
 import { Reveal } from "@/components/site/Reveal";
-import { ProjectRow } from "@/components/site/ProjectRow";
-import { projects } from "@/content/projects";
+import { ProjectShowcase } from "@/components/site/ProjectShowcase";
 import { education, experience } from "@/content/experience";
 
 const title = "Arnau Sebastià — Product Designer";
@@ -24,43 +23,26 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="flex min-h-[58vh] items-end border-b border-hairline">
-        <Container size="wide" className="w-full pb-16 pt-28 md:pb-20 md:pt-32">
-          <div className="eyebrow mb-8">Product Designer · UX/UI Designer</div>
-          <Reveal
-            as="h1"
-            className="max-w-4xl text-3xl leading-[1.14] tracking-tight text-foreground md:text-4xl lg:text-5xl"
-          >
-            Hi, I’m Arnau — a Product Designer and UX/UI Designer based in Barcelona.
-          </Reveal>
-          <Reveal
-            delay={120}
-            className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
-          >
-            I help complex digital projects move forward through collaboration, adaptability and
-            thoughtful design.
-          </Reveal>
-          <Reveal delay={180} className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            <Link to="/manifesto" className="link-underline text-foreground">
-              Read my manifesto →
-            </Link>
-            <a href="#selected-projects" className="link-underline text-muted-foreground">
-              View selected work
-            </a>
-          </Reveal>
-        </Container>
-      </section>
+      <Section id="selected-projects" eyebrow="Selected work" size="wide" className="pt-12 md:pt-16">
+        <ProjectShowcase />
+      </Section>
 
-      <Section id="selected-projects" eyebrow="Selected projects" size="wide">
-        <div>
-          {projects.map((project) => (
-            <ProjectRow key={project.slug} project={project} />
-          ))}
-          <div className="border-t border-hairline pt-8">
-            <Link to="/projects" className="link-underline text-sm text-muted-foreground">
-              Full index →
+      <Section eyebrow="A little about how I work" size="wide" className="border-t border-hairline">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.65fr)] md:items-end md:gap-16">
+          <Reveal
+            as="h2"
+            className="max-w-4xl text-3xl leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl"
+          >
+            Good design is more than the final screen. It’s the thinking, collaboration and decisions behind it.
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="max-w-lg text-base leading-relaxed text-muted-foreground">
+              I care about understanding the context, working openly with other disciplines and making complex experiences feel clear and intuitive.
+            </p>
+            <Link to="/manifesto" className="link-underline mt-7 inline-block text-sm text-foreground">
+              More about how I think →
             </Link>
-          </div>
+          </Reveal>
         </div>
       </Section>
 
