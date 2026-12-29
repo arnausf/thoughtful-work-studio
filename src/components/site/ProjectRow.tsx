@@ -11,9 +11,9 @@ export function ProjectRow({ project }: { project: Project }) {
       <div
         aria-hidden
         className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-        style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)), ${project.preview}` }}
+        style={{ backgroundImage: project.image ? `linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)), url(${project.image})` : `linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)), ${project.preview}`, backgroundSize: "cover", backgroundPosition: "center" }}
       />
-      <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
+      <div className={`absolute inset-0 flex items-center justify-center ${project.image ? "hidden" : ""}`} aria-hidden>
         <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-white/[0.12]">
           {project.clientMark}
         </span>
