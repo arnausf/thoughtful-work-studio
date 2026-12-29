@@ -6,27 +6,42 @@ export function ProjectRow({ project }: { project: Project }) {
     <Link
       to="/projects/$slug"
       params={{ slug: project.slug }}
-      className="group relative block border-t border-hairline py-8 md:py-10 lg:pr-[23rem]"
+      className="group relative mb-6 flex min-h-[420px] aspect-[16/10] flex-col justify-end overflow-hidden bg-subtle text-white md:min-h-[520px] lg:aspect-[16/9]"
     >
-      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-start gap-5 md:grid-cols-[6rem_minmax(0,1fr)_5rem] md:gap-10">
-        <div className="flex h-12 w-12 items-center justify-center border border-hairline text-sm font-medium tracking-tight text-muted-foreground md:h-14 md:w-14">
-          {project.clientMark}
-        </div>
-        <div className="min-w-0">
-          <div className="mb-2 text-sm text-muted-foreground">{project.client}</div>
-          <h3 className="text-xl tracking-tight text-foreground md:text-2xl">{project.name}</h3>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            {project.oneLiner}
-          </p>
-        </div>
-        <span className="text-sm text-muted-foreground">{project.year}</span>
-      </div>
-
       <div
         aria-hidden
-        className="pointer-events-none absolute right-0 top-1/2 z-10 hidden h-52 w-80 translate-y-[calc(-50%+10px)] border border-hairline opacity-0 transition-all duration-300 lg:block lg:group-hover:-translate-y-1/2 lg:group-hover:opacity-100 lg:group-focus-visible:-translate-y-1/2 lg:group-focus-visible:opacity-100"
-        style={{ background: project.preview }}
+        className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+        style={{ backgroundImage: project.image ? `linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)), url(${project.image})` : `linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)), ${project.preview}`, backgroundSize: "cover", backgroundPosition: "center" }}
       />
+      <div className={`absolute inset-0 flex items-center justify-center ${project.image ? "hidden" : ""}`} aria-hidden>
+        <span className="select-none text-[clamp(5rem,18vw,16rem)] font-medium tracking-[-0.09em] text-white/[0.12]">
+          {project.clientMark}
+        </span>
+        <span className="absolute bottom-8 right-8 text-xs uppercase tracking-[0.16em] text-white/60">
+          Visuals coming soon
+        </span>
+      </div>
+      <div className="relative z-10 max-w-4xl p-7 sm:p-10 md:p-14">
+        <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-white/75">
+          <span>{project.client}</span>
+          {project.caseStudy ? (
+            <span className="border border-white/50 px-2 py-1 text-[10px] tracking-[0.1em]">
+              Case Study
+            </span>
+          ) : null}
+        </div>
+        <h2 className="max-w-3xl text-4xl leading-[1.04] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl">
+          {project.name}
+        </h2>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+          {project.oneLiner}
+        </p>
+        <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-xs text-white/70 sm:text-sm">
+          <span>{project.year}</span>
+          <span>{project.role}</span>
+          <span className="text-white">View project ↗</span>
+        </div>
+      </div>
     </Link>
   );
 }

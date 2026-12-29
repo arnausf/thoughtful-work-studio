@@ -20,7 +20,7 @@ export function SiteHeader() {
             className="link-underline text-sm text-foreground"
             activeProps={{ className: "link-underline text-sm text-accent" }}
           >
-            Manifesto
+            Thinking
           </Link>
           <Link to="/" hash="contact" className="link-underline text-sm text-foreground">
             Contact
