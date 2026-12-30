@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { projects } from "@/content/projects";
 
@@ -6,44 +6,8 @@ const placeholderBackgrounds = ["#d9dce2", "#dce3e8", "#e7e1d5", "#e3e3e3", "#e7
 
 export function ProjectShowcase() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const wheelLockedRef = useRef(false);
-  const unlockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const total = projects.length;
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const handleWheel = (event: WheelEvent) => {
-      const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-      if (Math.abs(delta) < 2) return;
-
-      const atStart = track.scrollLeft <= 1;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-      if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return;
-
-      event.preventDefault();
-      if (wheelLockedRef.current) return;
-
-      const currentIndex = Math.round(track.scrollLeft / track.clientWidth);
-      const nextIndex = Math.max(0, Math.min(total - 1, currentIndex + (delta > 0 ? 1 : -1)));
-      if (nextIndex === currentIndex) return;
-
-      wheelLockedRef.current = true;
-      track.scrollTo({ left: nextIndex * track.clientWidth, behavior: "smooth" });
-      if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
-      unlockTimerRef.current = setTimeout(() => {
-        wheelLockedRef.current = false;
-      }, 850);
-    };
-
-    track.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      track.removeEventListener("wheel", handleWheel);
-      if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
-    };
-  }, [total]);
 
   const goTo = (index: number) => {
     const track = trackRef.current;
